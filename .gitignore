@@ -1,0 +1,15 @@
+/target
+**/target/
+*.rs.bk
+
+# Binary compiled directly with rustc
+/01-getting-started/hello-world/main
+/01-getting-started/hello-world/main.exe
+
+# Local agent settings and credentials
+/.agents/
+/.codex/
+/.aws/
+.env
+.env.*
+!.env.example
