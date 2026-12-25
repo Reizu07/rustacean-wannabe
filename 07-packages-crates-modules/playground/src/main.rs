@@ -1,6 +1,16 @@
-// Playground for Chapter 7 — Managing Growing Projects with Packages, Crates, and Modules.
-// Retype the examples from the book here and run them with `cargo run`.
+use ch07_playground::{
+    books::{Book, Genre as BookGenre},
+    sample_books,
+};
 
 fn main() {
-    println!("Chapter 7 playground: try an example from the book here.");
+    let shelf: [Book; 2] = sample_books();
+    assert_eq!(shelf[0].title, "Rust Basics");
+    assert_eq!(shelf[0].genre(), BookGenre::Programming);
+    assert_eq!(shelf[1].title, "Moon Station");
+    assert_eq!(shelf[1].genre(), BookGenre::Fiction);
+
+    for book in &shelf {
+        println!("{} ({:?})", book.title, book.genre());
+    }
 }
